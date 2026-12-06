@@ -8,11 +8,14 @@ Pilota un aeroplanino cartoon, passa negli anelli delle mongolfiere, evita ostac
 | Azione | Tastiera | Touch |
 |---|---|---|
 | Muovi (su, giù, sinistra, destra) | Frecce / WASD | Stick virtuale: tocca la metà sinistra dello schermo e trascina (compare dove appoggi il dito) |
+| **Restart** (sempre visibile) | `R` | Pulsante ↺ RESTART in alto al centro |
+| **Spara** (in volo) | `Spazio` o `F` (tieni premuto) | Pulsante SPARA |
 | **Turbo (overburn)** | `Shift` (tieni premuto) | Pulsante TURBO |
 | **Capriola laterale** | `Q` / `E`, `X`, doppio tocco `←` `→` | Pulsante CAPRIOLA |
 | **Freno + paracadute** (a terra) | `Spazio` o `↓` | Pulsante FRENO |
 | Pausa / Suono | `P` / `M` | Pulsanti in basso a sinistra |
 | Parti / riparti | `Invio` | Pulsante |
+| **Torna alla schermata iniziale** (istruzioni) | `R` | Pulsante ↺ in basso (e ↺ ISTRUZIONI a fine partita) |
 
 ### Regole
 - **Vita:** scende con gli urti. Sotto il 75% il motore fa fumo nero, sempre più denso. A 0% l'aereo si schianta.
@@ -23,6 +26,8 @@ Pilota un aeroplanino cartoon, passa negli anelli delle mongolfiere, evita ostac
 - **Temporali:** compare una colonna gialla di avviso, poi cade il fulmine. Se ti colpisce per 5 secondi perdi velocità, il motore va a scatti ed esce fumo bianco.
 - **Turbo:** più veloce, ma consuma il serbatoio (si ricarica da solo). Si spegne da solo nell'avvicinamento alla pista.
 - **Capriola:** per ~0,6 s sei invulnerabile e scatti di lato. Schivare un ostacolo in capriola dà +25 punti. Ricarica 1,8 s.
+- **Pista mancata:** se superi la fine della pista senza atterrare, compare l'allarme rosso e l'aereo **esplode in volo** (slow motion, palla di fuoco, onde d'urto, pezzi che volano via). Un avviso "ATTERRA!" con i metri rimasti compare quando sei sopra la pista. Se non atterri, **dall'aeroporto parte un missile** (cartoon, con la faccia) che ti colpisce: allarme rosso, mirino sull'aereo, slow motion e esplosione. Un avviso "ATTERRA! Missile tra X m" compare quando sei sopra la pista.
+- **Cannoni:** sparano dritto davanti a te (il mirino mostra dove vanno i colpi). Uccelli: +30 (1 colpo ciascuno). Palazzi: +150 (3 colpi). Montagne: +200 (6 colpi). Quando distruggi un ostacolo non ti fa più danno: per colpire palazzi e montagne devi volare più basso della loro cima.
 - **Atterraggio:** scendi sulla pista (aiutati con gli anelli azzurri), poi premi **FRENO**: si apre il paracadute. Se superi la fine pista perdi vita. 1-3 stelle in base alla vita residua.
 
 **Da telefono:** il layout si adatta allo schermo (anche molto largo come l'iPhone in orizzontale) e HUD, stick e pulsanti si ingrandiscono automaticamente. Per toglierti la barra del browser su iPhone: Condividi → *Aggiungi a schermata Home*, poi apri il gioco dall'icona.
