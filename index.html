@@ -2,30 +2,36 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d1b3a">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
 <title>Turbo Wings</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#16254a;--sun:#ffd23f;--red:#ff4b5c;--sky:#3aa5ff}
-html,body{margin:0;height:100%;background:#0d1b3a;overflow:hidden;font-family:'Fredoka',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-user-select:none;user-select:none;touch-action:none;color:#fff}
-#wrap{position:absolute;left:50%;top:50%;width:min(100vw,160vh);aspect-ratio:16/10;transform:translate(-50%,-50%)}
+html,body{margin:0;position:fixed;inset:0;width:100%;height:100%;overscroll-behavior:none;background:#0d1b3a;overflow:hidden;font-family:'Fredoka',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-user-select:none;user-select:none;touch-action:none;color:#fff}
+#wrap{position:absolute;left:50%;top:50%;width:960px;height:600px;transform:translate(-50%,-50%);container-type:size}
 canvas{width:100%;height:100%;display:block;background:#4aa8ff;border-radius:12px;touch-action:none}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6%;background:radial-gradient(ellipse at 50% 40%,rgba(30,90,200,.35),rgba(10,25,70,.82));border-radius:12px;text-align:center;padding:2%;box-sizing:border-box}
 .ov.hide{display:none}
-.logo{font-weight:700;line-height:.86;font-size:min(11.5vw,18vh);letter-spacing:.02em;transform:rotate(-3deg);filter:drop-shadow(0 .05em 0 rgba(0,0,0,.3))}
+.logo{font-weight:700;line-height:.86;font-size:min(11.5cqw,18cqh);letter-spacing:.02em;transform:rotate(-3deg);filter:drop-shadow(0 .05em 0 rgba(0,0,0,.3))}
 .logo span{display:block;-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill}
 .l1{color:var(--sun)}.l2{color:var(--red);margin-left:.5em}
-.card{background:rgba(255,255,255,.94);color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:1.2% 2.4%;font-size:min(1.9vw,3.05vh);line-height:1.5;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.card{background:rgba(255,255,255,.94);color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:1.2% 2.4%;font-size:min(1.9cqw,3.05cqh);line-height:1.5;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.25)}
 .card p{margin:.1em 0}
-.btn{font:700 min(3.4vw,5.4vh) Fredoka,system-ui,sans-serif;background:var(--sun);color:var(--ink);border:4px solid var(--ink);border-radius:999px;padding:.25em 1.3em;cursor:pointer;box-shadow:0 6px 0 #c79a00;transition:transform .08s}
+.btn{font:700 min(3.4cqw,5.4cqh) Fredoka,system-ui,sans-serif;background:var(--sun);color:var(--ink);border:4px solid var(--ink);border-radius:999px;padding:.25em 1.3em;cursor:pointer;box-shadow:0 6px 0 #c79a00;transition:transform .08s}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c79a00}
-.best{font-size:min(2vw,3.2vh);opacity:.9}
-#end h2{margin:0;font-size:min(6vw,9.5vh);-webkit-text-stroke:.08em var(--ink);paint-order:stroke fill;transform:rotate(-2deg)}
-#end .stars{font-size:min(7vw,11vh);letter-spacing:.1em;color:var(--sun);-webkit-text-stroke:.04em var(--ink);paint-order:stroke fill}
-#end .sc{font-size:min(3vw,4.6vh)}
-#brake{position:absolute;right:2.2%;bottom:4%;font:700 min(2.6vw,4.4vh) Fredoka,system-ui,sans-serif;color:#fff;background:var(--red);border:4px solid #fff;border-radius:999px;padding:.55em 1.1em;box-shadow:0 6px 0 #a3202e;cursor:pointer;display:none;touch-action:none}
+.best{font-size:min(2cqw,3.2cqh);opacity:.9}
+#end h2{margin:0;font-size:min(6cqw,9.5cqh);-webkit-text-stroke:.08em var(--ink);paint-order:stroke fill;transform:rotate(-2deg)}
+#end .stars{font-size:min(7cqw,11cqh);letter-spacing:.1em;color:var(--sun);-webkit-text-stroke:.04em var(--ink);paint-order:stroke fill}
+#end .sc{font-size:min(3cqw,4.6cqh)}
+#brake{position:absolute;right:2.2%;bottom:4%;font:700 min(2.6cqw,4.4cqh) Fredoka,system-ui,sans-serif;color:#fff;background:var(--red);border:4px solid #fff;border-radius:999px;padding:.55em 1.1em;box-shadow:0 6px 0 #a3202e;cursor:pointer;display:none;touch-action:none}
 #brake.on{display:block}
-.act{position:absolute;right:2.2%;font:700 min(2.3vw,3.8vh) Fredoka,system-ui,sans-serif;color:#fff;border:4px solid #fff;border-radius:999px;padding:.5em 1em;cursor:pointer;display:none;touch-action:none;text-align:center}
+.act{position:absolute;right:2.2%;font:700 min(2.3cqw,3.8cqh) Fredoka,system-ui,sans-serif;color:#fff;border:4px solid #fff;border-radius:999px;padding:.5em 1em;cursor:pointer;display:none;touch-action:none;text-align:center}
 .act.on{display:block}
 .act small{display:block;font-size:.5em;font-weight:500;opacity:.9}
 #turbo{bottom:4%;background:#ff8a1f;box-shadow:0 6px 0 #a85200}
@@ -34,15 +40,37 @@ canvas{width:100%;height:100%;display:block;background:#4aa8ff;border-radius:12p
 #turbo.down{background:#ffd23f;color:var(--ink)}
 #brake:active,#brake.down{transform:translateY(4px);box-shadow:0 2px 0 #a3202e}
 #brake small{display:block;font-size:.5em;font-weight:500;opacity:.9}
-.mini{position:absolute;left:1.6%;bottom:3.6%;display:flex;gap:8px}
-.mini button{width:min(5vw,8vh);height:min(5vw,8vh);border-radius:50%;border:3px solid #fff;background:rgba(22,37,74,.55);color:#fff;font-size:min(2.4vw,3.8vh);cursor:pointer;padding:0}
+.mini{position:absolute;left:50%;transform:translateX(-50%);bottom:2.6%;display:flex;gap:8px}
+#rot{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d1b3a;color:#fff;font-weight:700;font-size:6vw;text-align:center;padding:8%}
+#rot b{font-size:18vw;display:block;animation:rt 2s ease-in-out infinite}
+@keyframes rt{0%,100%{transform:rotate(0)}50%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (max-width:820px){#rot{display:flex}}
+.mini button{width:min(5cqw,8cqh);height:min(5cqw,8cqh);border-radius:50%;border:3px solid #fff;background:rgba(22,37,74,.55);color:#fff;font-size:min(2.4cqw,3.8cqh);cursor:pointer;padding:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.tc{display:none}
+body.touch .tc{display:block}body.touch .kb{display:none}
+body.touch .logo{display:flex;gap:.28em;transform:none;font-size:min(7.5cqw,15cqh);line-height:1}
+body.touch .logo span{display:inline}
+body.touch .l2{margin-left:0}
+body.touch .card{font-size:min(2.4cqw,4.9cqh);padding:.9% 2%}
+body.touch .btn{font-size:min(3.6cqw,8.5cqh)}
+body.touch .best{font-size:min(2cqw,4cqh)}
+body.touch .act{font-size:min(2.6cqw,6.2cqh);padding:.45em .9em}
+body.touch #roll{bottom:29%}
+body.touch .act small,body.touch #brake small{display:none}
+body.touch #brake{font-size:min(3cqw,7cqh)}
+body.touch .mini button{width:min(6cqw,12cqh);height:min(6cqw,12cqh);font-size:min(3cqw,6cqh)}
+body.touch #end h2{font-size:min(5.5cqw,12cqh)}
+body.touch #end .stars{font-size:min(6cqw,13cqh)}
+body.touch #end .sc{font-size:min(2.6cqw,5.5cqh)}
 </style>
 </head>
 <body>
+<div id="rot"><b>📱</b>Ruota il telefono in orizzontale per giocare</div>
 <div id="wrap">
   <canvas id="c" width="960" height="600" aria-label="Turbo Wings"></canvas>
-  <div class="mini"><button id="bPause" title="Pausa (P)">⏸</button><button id="bMute" title="Suono (M)">🔊</button></div>
+  <div class="mini"><button id="bPause" title="Pausa (P)">⏸</button><button id="bMute" title="Suono (M)">🔊</button><button id="bFs" title="Schermo intero">⛶</button></div>
   <button id="roll" class="act">CAPRIOLA<small>Q / E · doppio tocco ← →</small></button>
   <button id="turbo" class="act">TURBO<small>Shift</small></button>
   <button id="brake">FRENO<small>Spazio</small></button>
@@ -50,13 +78,15 @@ canvas{width:100%;height:100%;display:block;background:#4aa8ff;border-radius:12p
   <div id="menu" class="ov">
     <div class="logo"><span class="l1">TURBO</span><span class="l2">WINGS</span></div>
     <div class="card">
-      <p>🕹️ <b>Frecce</b> o <b>WASD</b>: su, giù, sinistra, destra &nbsp;(touch: trascina il dito)</p>
+      <p class="kb">🕹️ <b>Frecce</b> o <b>WASD</b>: su, giù, sinistra, destra</p>
+      <p class="tc">🕹️ <b>Stick a sinistra</b>: su, giù, sinistra, destra</p>
       <p>🎈 Passa negli <b>anelli</b> sotto le mongolfiere: <b>+100</b></p>
-      <p>🔧 Prendi le <b>chiavi inglesi</b> col paracadute: riparano l'aereo</p>
-      <p>⚡ <b>Shift</b> = <b>TURBO</b> (overburn): più veloce e anelli x1.5, ma consuma il serbatoio</p>
-      <p>🌀 <b>Q / E</b> (o doppio tocco ← →) = <b>capriola laterale</b>: per un attimo schivi tutto!</p>
-      <p>🐦 Evita stormi, ⛰️ montagne e 🏢 palazzi &nbsp;·&nbsp; ⚡ occhio ai fulmini!</p>
-      <p>🛬 Atterra sulla pista e premi <b>FRENO</b> (Spazio): si apre il paracadute!</p>
+      <p>🔧 Prendi le <b>chiavi inglesi</b>: riparano l'aereo</p>
+      <p class="kb">⚡ <b>Shift</b> = <b>TURBO</b> (overburn) &nbsp;·&nbsp; 🌀 <b>Q / E</b> = <b>capriola</b> (schivi tutto!)</p>
+      <p class="tc">⚡ <b>TURBO</b> e 🌀 <b>CAPRIOLA</b>: pulsanti a destra (la capriola schiva tutto!)</p>
+      <p>🐦 Evita stormi, ⛰️ montagne, 🏢 palazzi, ⚡ fulmini</p>
+      <p class="kb">🛬 Atterra sulla pista e premi <b>FRENO</b> (Spazio): paracadute!</p>
+      <p class="tc">🛬 Atterra sulla pista e tieni premuto <b>FRENO</b>: paracadute!</p>
     </div>
     <button class="btn" id="go">DECOLLA!</button>
     <div class="best" id="bestline"></div>
@@ -73,15 +103,23 @@ canvas{width:100%;height:100%;display:block;background:#4aa8ff;border-radius:12p
 
 <script>
 (()=>{'use strict';
-const W=960,H=600,F=300,CAMD=300,HOR=240;
+let W=960,SF=1,HS=1;const H=600,F=300,CAMD=300,HOR=240;
 const R0=54000,RLEN=3800,RW=140,MAXX=720,MAXY=620;
 const OUT='#16254a';
 const STORMS=[[15500,24500],[35500,44500]];
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-function fit(){const r=Math.min(window.devicePixelRatio||1,2);cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);}
-fit();addEventListener('resize',fit);
+const wrapEl=document.getElementById('wrap');
+function fit(){const r=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(W*r);cv.height=Math.round(H*r);ctx.setTransform(r,0,0,r,0,0);}
+function layout(){
+  const vv=window.visualViewport,aw=Math.floor(vv?vv.width:innerWidth),ah=Math.floor(vv?vv.height:innerHeight);
+  const asp=clamp(aw/ah,1.5,2.5),nw=Math.round(H*asp),cw=Math.min(aw,ah*asp),ch=cw/asp;
+  wrapEl.style.width=cw+'px';wrapEl.style.height=ch+'px';
+  const k=ch/H;SF=clamp(.75/k,1,2.2);HS=clamp(.8/k,1,1.9);SR=62*SF;
+  if(nw!==W){W=nw}
+  fit();if(typeof stick!=='undefined'&&!stick.on)stickHome();
+}
 
 /* ---------- state ---------- */
 let g,ents,nextIdx,fx,smoke,pops,bolt,msg,flashA=0,shakeT=0,paused=false,best=0,ended=false;
@@ -89,6 +127,8 @@ let camX=0,camY=110;
 const K={left:0,right:0,up:0,down:0,brake:0,turbo:0};
 const ptr={on:false,x:0,y:0};
 let btnBrake=false,btnTurbo=false;
+let SR=62;const stick={on:false,id:null,cx:120,cy:H-115,x:0,y:0,kx:0,ky:0};
+let touchMode=false;try{touchMode=matchMedia('(pointer:coarse)').matches}catch(e){}
 try{best=+localStorage.getItem('tw_best')||0}catch(e){}
 const rain=[];for(let i=0;i<110;i++)rain.push({x:Math.random()*W,y:Math.random()*H,l:rnd(10,22)});
 
@@ -319,6 +359,7 @@ function update(dt){
 
   let kx=K.right-K.left,ky=K.up-K.down;
   if(ptr.on){const tx=camX+(ptr.x-W/2),ty=camY-(ptr.y+30-HOR);kx=clamp((tx-g.x)/90,-1,1);ky=clamp((ty-g.y)/90,-1,1)}
+  if(stick.on){kx=stick.kx;ky=stick.ky}
 
   if(st==='play'){
     const ctl=g.stun>0?.7:1;
@@ -353,7 +394,7 @@ function update(dt){
     }
   }else if(st==='roll'){
     g.vx+=(kx*200-g.vx)*Math.min(1,dt*4);g.x+=g.vx*dt;g.y=0;
-    const braking=K.brake||btnBrake||K.down;
+    const braking=K.brake||btnBrake||K.down||(stick.on&&stick.ky<-.6);
     if(braking&&!g.chute){g.chute=true;g.chuteT=0;sfx('chute')}
     if(g.chute)g.chuteT+=dt;
     let dec=28+(braking?300:0)+(g.chute?Math.min(1,g.chuteT/.5)*150:0);
@@ -691,7 +732,9 @@ function face(cx,cy,r,mood,t){
   ctx.restore();
 }
 function drawHUD(){
+  if(g.state==='menu')return;
   const mood=g.state==='crash'?4:g.state==='win'?5:g.invul>.9?3:g.life>60?0:g.life>30?1:2;
+  ctx.save();ctx.scale(HS,HS);
   face(50,52,32,mood,g.time);
   // life bar
   const lw=230,lx=100,ly=22,lf=g.life/100;
@@ -706,23 +749,35 @@ function drawHUD(){
   if(rdy<1){ctx.beginPath();ctx.arc(rcx,rcy,14,-Math.PI/2,-Math.PI/2+6.283*rdy);ctx.strokeStyle='#9be7ff';ctx.lineWidth=4;ctx.stroke()}
   txt('🌀',rcx,rcy+1,14,'#fff','center',OUT,0);
   txt('PUNTI  '+g.score,lx,ly+80,26,'#fff','left');
+  ctx.restore();
   // progress
+  ctx.save();ctx.translate(W,0);ctx.scale(HS,HS);ctx.translate(-W,0);
   const total=R0+RLEN*.5,pr=clamp(g.D/total,0,1),bx=W-262,by=34,bw=210;
   rrect(bx,by-7,bw,14,7);ctx.fillStyle='rgba(22,37,74,.7)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
   ctx.fillStyle='#7fd0ff';rrect(bx+2,by-5,Math.max(8,(bw-4)*pr),10,5);ctx.fill();
   txt('🛬',bx+bw+20,by,26,'#fff','center',OUT,0);
   txt('✈',bx+Math.max(8,(bw-4)*pr),by-1,22,'#fff','center');
   txt('ALT '+Math.round(g.y*.5)+' m   VEL '+Math.round(g.speed*.6)+' km/h',W-34,by+30,16,'#fff','right');
+  ctx.restore();
+  ctx.save();ctx.translate(W/2,0);ctx.scale(Math.min(HS,1.15),Math.min(HS,1.15));ctx.translate(-W/2,0);
   // storm banner
   if(g.storm>.5&&g.state==='play'){const a=.7+.3*Math.sin(g.time*8);ctx.globalAlpha=a;txt('⚡ TEMPORALE ⚡',W/2,38,26,'#ffe14a','center');ctx.globalAlpha=1}
-  // hints
-  if(g.state==='roll'&&g.speed>10)txt(g.chute?'Frena ancora...':'FRENA!  (Spazio / bottone)',W/2,H-40,30,'#fff','center');
   // toast
-  if(msg){const a=clamp(msg.t/.4,0,1)*clamp((msg.max-msg.t)/.12,0,1);ctx.globalAlpha=a;
-    ctx.font='700 26px Fredoka,system-ui,sans-serif';const w=ctx.measureText(msg.text).width+44;
-    rrect(W/2-w/2,128,w,44,22);ctx.fillStyle='rgba(22,37,74,.72)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
-    txt(msg.text,W/2,151,26,msg.col,'center','rgba(0,0,0,.35)',4);ctx.globalAlpha=1}
+  if(msg){const a=clamp(msg.t/.4,0,1)*clamp((msg.max-msg.t)/.12,0,1),fs=touchMode?22:26,ty0=touchMode?92:128;ctx.globalAlpha=a;
+    ctx.font='700 '+fs+'px Fredoka,system-ui,sans-serif';const w=ctx.measureText(msg.text).width+40;
+    rrect(W/2-w/2,ty0,w,fs+18,(fs+18)/2);ctx.fillStyle='rgba(22,37,74,.72)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
+    txt(msg.text,W/2,ty0+(fs+18)/2+1,fs,msg.col,'center','rgba(0,0,0,.35)',4);ctx.globalAlpha=1}
+  ctx.restore();
+  if(g.state==='roll'&&g.speed>10){ctx.save();ctx.translate(W/2,H);ctx.scale(HS,HS);ctx.translate(-W/2,-H);txt(g.chute?'Frena ancora...':(touchMode?'FRENA! (tieni premuto FRENO)':'FRENA!  (Spazio / bottone)'),W/2,H-40,30,'#fff','center');ctx.restore()}
   for(const p of pops){ctx.globalAlpha=clamp(1.2-p.age,0,1);txt(p.text,p.x,p.y,30,p.col,'center');ctx.globalAlpha=1}
+  if(touchMode&&(g.state==='play'||g.state==='roll')){
+    const sx=stick.cx,sy=stick.cy;ctx.save();ctx.globalAlpha=stick.on?.95:.6;
+    ctx.beginPath();ctx.arc(sx,sy,SR+14*SF,0,6.3);ctx.fillStyle='rgba(22,37,74,.35)';ctx.fill();ctx.lineWidth=4*SF;ctx.strokeStyle='rgba(255,255,255,.8)';ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.75)';
+    for(const[ax,ay,r]of[[0,-1,0],[0,1,Math.PI],[-1,0,-Math.PI/2],[1,0,Math.PI/2]]){ctx.save();ctx.translate(sx+ax*(SR-4*SF),sy+ay*(SR-4*SF));ctx.rotate(r);ctx.scale(SF,SF);ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(8,5);ctx.lineTo(-8,5);ctx.closePath();ctx.fill();ctx.restore()}
+    const kr=32*SF,kx2=sx+stick.x,ky2=sy+stick.y,kg=ctx.createRadialGradient(kx2-8*SF,ky2-10*SF,3,kx2,ky2,kr);kg.addColorStop(0,'#fff');kg.addColorStop(1,'#9fc9ff');
+    ctx.beginPath();ctx.arc(kx2,ky2,kr,0,6.3);ctx.fillStyle=kg;ctx.fill();ctx.lineWidth=4*SF;ctx.strokeStyle=OUT;ctx.stroke();
+    ctx.restore()}
   if(paused){ctx.fillStyle='rgba(10,25,70,.6)';ctx.fillRect(0,0,W,H);txt('PAUSA',W/2,H/2-10,80,'#ffd23f','center');txt('premi P per continuare',W/2,H/2+50,24,'#fff','center')}
 }
 function render(){
@@ -751,7 +806,8 @@ function render(){
 let last=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(!paused)update(dt);
+  const port=innerHeight>innerWidth&&innerWidth<820;
+  if(!paused&&!port)update(dt);
   render();requestAnimationFrame(frame);
 }
 
@@ -775,11 +831,29 @@ addEventListener('keydown',e=>{
   if(k==='m'||k==='M')toggleMute();
 });
 addEventListener('keyup',e=>{const k=e.key;if(MAP[k])K[MAP[k]]=0;if(k===' ')K.brake=0;if(k==='Shift')K.turbo=0});
-addEventListener('blur',()=>{for(const k in K)K[k]=0;btnBrake=false;btnTurbo=false;ptr.on=false;if(g&&(g.state==='play'||g.state==='roll')&&!paused)togglePause()});
+addEventListener('blur',()=>{for(const k in K)K[k]=0;btnBrake=false;btnTurbo=false;ptr.on=false;stickEnd();if(g&&(g.state==='play'||g.state==='roll')&&!paused)togglePause()});
 function setPtr(e){const r=cv.getBoundingClientRect();ptr.x=(e.clientX-r.left)/r.width*W;ptr.y=(e.clientY-r.top)/r.height*H}
-cv.addEventListener('pointerdown',e=>{audioInit();setPtr(e);ptr.on=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-cv.addEventListener('pointermove',e=>{if(ptr.on)setPtr(e)});
-const pend=()=>{ptr.on=false};cv.addEventListener('pointerup',pend);cv.addEventListener('pointercancel',pend);
+function stickMove(e){
+  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  let dx=x-stick.cx,dy=y-stick.cy;const d=Math.hypot(dx,dy);if(d>SR){dx*=SR/d;dy*=SR/d}
+  stick.x=dx;stick.y=dy;
+  const mx=dx/SR,my=-dy/SR,m=Math.hypot(mx,my),dz=.12;
+  if(m<dz){stick.kx=0;stick.ky=0}else{const k=(m-dz)/(1-dz)/m;stick.kx=clamp(mx*k*1.15,-1,1);stick.ky=clamp(my*k*1.15,-1,1)}
+}
+function stickHome(){stick.cx=SR+30*SF;stick.cy=H-SR-26*SF}
+function stickEnd(){stick.on=false;stick.id=null;stick.x=stick.y=stick.kx=stick.ky=0;stickHome()}
+cv.addEventListener('pointerdown',e=>{
+  audioInit();setPtr(e);
+  if(e.pointerType==='mouse'){ptr.on=true}
+  else{
+    touchMode=true;document.body.classList.add('touch');
+    if(ptr.x<W*.55&&!stick.on){stick.on=true;stick.id=e.pointerId;stick.cx=clamp(ptr.x,SR+20*SF,W*.5);stick.cy=clamp(ptr.y,H*.3,H-SR-20*SF);stickMove(e)}
+  }
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}
+});
+cv.addEventListener('pointermove',e=>{if(ptr.on&&e.pointerType==='mouse')setPtr(e);if(stick.on&&e.pointerId===stick.id)stickMove(e)});
+const pend=e=>{if(e.pointerType==='mouse')ptr.on=false;if(stick.on&&e.pointerId===stick.id)stickEnd()};
+cv.addEventListener('pointerup',pend);cv.addEventListener('pointercancel',pend);
 const bk=document.getElementById('brake');
 bk.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();btnBrake=true;bk.classList.add('down')});
 for(const ev of['pointerup','pointerleave','pointercancel'])bk.addEventListener(ev,()=>{btnBrake=false;bk.classList.remove('down')});
@@ -791,9 +865,14 @@ rb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();aud
 document.getElementById('go').addEventListener('click',startGame);
 document.getElementById('again').addEventListener('click',startGame);
 document.getElementById('bPause').addEventListener('click',e=>{e.target.blur();togglePause()});
+const fsb=document.getElementById('bFs');
+if(!document.fullscreenEnabled&&!document.webkitFullscreenEnabled)fsb.style.display='none';
+fsb.addEventListener('click',e=>{e.target.blur();try{if(document.fullscreenElement){document.exitFullscreen()}else{(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}}catch(_){}});
 document.getElementById('bMute').addEventListener('click',e=>{e.target.blur();audioInit();toggleMute()});
 
-reset();
+addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,150));if(window.visualViewport)visualViewport.addEventListener('resize',layout);
+if(touchMode)document.body.classList.add('touch');
+layout();reset();
 document.getElementById('bestline').textContent=best?'Record: '+best:'';
 requestAnimationFrame(frame);
 
